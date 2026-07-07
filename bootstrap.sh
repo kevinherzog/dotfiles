@@ -31,6 +31,13 @@ LG_VER="$(curl -fsSL https://api.github.com/repos/jesseduffield/lazygit/releases
 curl -fL -o lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LG_VER}_Linux_x86_64.tar.gz"
 tar -xzf lazygit.tar.gz lazygit && sudo install -m0755 lazygit /usr/local/bin/lazygit && rm -f lazygit lazygit.tar.gz
 
+echo "==> GitHub CLI (gh)"
+GH_VER="$(curl -fsSL https://api.github.com/repos/cli/cli/releases/latest | grep -Po '"tag_name": *"v\K[^"]*')"
+curl -fL -o /tmp/gh.tgz "https://github.com/cli/cli/releases/latest/download/gh_${GH_VER}_linux_amd64.tar.gz"
+tar -xzf /tmp/gh.tgz -C /tmp
+sudo install -m0755 "/tmp/gh_${GH_VER}_linux_amd64/bin/gh" /usr/local/bin/gh
+rm -rf /tmp/gh.tgz "/tmp/gh_${GH_VER}_linux_amd64"
+
 if grep -qi microsoft /proc/version 2>/dev/null; then
   echo "==> win32yank (WSL clipboard bridge)"
   cd /tmp
