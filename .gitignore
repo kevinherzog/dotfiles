@@ -1,0 +1,8 @@
+# backups made by link.sh
+*.bak
+*.bak.*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
