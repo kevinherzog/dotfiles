@@ -79,4 +79,11 @@ config.keys = {
   { key = "v", mods = "CTRL|SHIFT", action = act.PasteFrom("Clipboard") },
 }
 
+-- === Start in borderless fullscreen ======================================
+-- Toggle fullscreen on launch. (Alt+Enter toggles it manually any time.)
+wezterm.on("gui-startup", function(cmd)
+  local _, _, window = wezterm.mux.spawn_window(cmd or {})
+  window:gui_window():toggle_fullscreen()
+end)
+
 return config
