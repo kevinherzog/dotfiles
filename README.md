@@ -43,8 +43,33 @@ Windows `%USERPROFILE%\.config`** automatically.
 - `bg-blurred.png` background is from [scottmckendry/Windots](https://github.com/scottmckendry/Windots); swap in your own image of the same name to change it.
 - Tune the background dimness in `wezterm/wezterm.lua` (`hsb.brightness` + veil `opacity`).
 
+## Restore everything
+
+### CachyOS / Arch (Hyprland desktop)
+```bash
+sudo pacman -S --needed git
+git clone https://github.com/kevinherzog/dotfiles ~/Projects/dotfiles && cd ~/Projects/dotfiles
+./restore.sh --private /path/to/dots-private.tar.gz                    # desktop
+./restore.sh --all --nvidia --private /path/to/dots-private.tar.gz     # every app + GTX 10-series driver
+```
+`./restore.sh --dry-run` shows what it would do. Existing files go to `~/.dotfiles-backup/`. Configs are
+symlinks into this repo, so keep it where it is.
+
+### Windows 11 (GlazeWM + YASB, same colours and keys)
+```powershell
+winget install -e --id Git.Git      # then open a new PowerShell
+git clone https://github.com/kevinherzog/dotfiles; cd dotfiles
+powershell -ExecutionPolicy Bypass -File .\windows\setup-desktop.ps1      # add -Tft for League/TFT
+```
+Super in Hyprland is Alt on Windows. `windows/installer/make_autounattend.py` regenerates the answer file for a
+debloated install. It has no disk settings (Setup asks where to install) and creates a local admin **without a
+password**, so set one.
+
+### Not in this repo, on purpose
+API key, station IDs, server MAC and wallpapers. `./private-backup.sh [file]` packs them **unencrypted**; keep the
+result private. Format: `arch/private.env.example`. SSH keys, app logins and documents need their own backup.
+
 ## Hyprland
 
-`hypr/` is a Hyprland **0.57+** Lua config (older versions can't read it). It is not linked by
-`link.sh`; copy or symlink it to `~/.config/hypr`. Set your own screens in `hypr/config/monitors.lua`
-and your own wallpaper in `hypr/config/autostart.lua` and `hypr/hyprlock.conf`.
+`hypr/` is a Hyprland **0.57+** Lua config (older versions can't read it). Set your own screens in
+`hypr/config/monitors.lua` and your wallpaper in `hypr/config/autostart.lua` and `hypr/hyprlock.conf`.

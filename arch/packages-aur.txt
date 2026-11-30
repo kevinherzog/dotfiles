@@ -1,0 +1,4 @@
+colloid-everforest-gtk-theme-git
+colloid-everforest-theme-git
+eww
+sddm-astronaut-theme

@@ -1,0 +1,86 @@
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃         Ghostty — Everforest Dark (Medium)                  ┃
+# ┃         forest-green dark theme · Hyprland / Wayland        ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+# Docs: https://ghostty.org/docs/config
+# Reload live with Ctrl+Shift+R after editing.
+
+# ── Font ─────────────────────────────────────────────────────
+# Ghostty ships JetBrains Mono AND a built-in Nerd Font symbol
+# fallback, so prompt/powerline glyphs render with no extra install.
+# Prefer an installed patched font if present, else the bundled one.
+font-family = "JetBrainsMono Nerd Font"
+font-family = "JetBrains Mono"
+font-family = "FantasqueSansM Nerd Font"
+font-size = 11
+adjust-cell-height = 8%
+
+# ── Everforest Dark (Medium) palette ─────────────────────────
+background = 2d353b
+foreground = d3c6aa
+cursor-color = a7c080
+cursor-text = 2d353b
+selection-background = 475258
+selection-foreground = d3c6aa
+
+# ANSI 0-15  (normal then bright)
+palette = 0=#343f44
+palette = 1=#e67e80
+palette = 2=#a7c080
+palette = 3=#dbbc7f
+palette = 4=#7fbbb3
+palette = 5=#d699b6
+palette = 6=#83c092
+palette = 7=#d3c6aa
+palette = 8=#859289
+palette = 9=#e67e80
+palette = 10=#a7c080
+palette = 11=#dbbc7f
+palette = 12=#7fbbb3
+palette = 13=#d699b6
+palette = 14=#83c092
+palette = 15=#d3c6aa
+
+# ── Window / appearance ──────────────────────────────────────
+# Tiling WM draws its own border, so drop the GTK titlebar.
+window-decoration = none
+window-padding-x = 10
+window-padding-y = 6
+window-padding-balance = true
+# Transparency; Hyprland adds the blur (see decoration:blur in your hypr config).
+background-opacity = 0.92
+background-blur = true
+# Dim inactive splits a touch so the focused one stands out.
+unfocused-split-opacity = 0.88
+mouse-hide-while-typing = true
+
+# ── Behavior ─────────────────────────────────────────────────
+shell-integration = detect
+confirm-close-surface = false
+copy-on-select = clipboard
+scrollback-limit = 10000000
+
+# ── Keybinds (mirrors your old WezTerm pane workflow) ────────
+# Splits:  \ = side-by-side (right) · - = stacked (down)
+keybind = ctrl+shift+backslash=new_split:right
+keybind = ctrl+shift+minus=new_split:down
+# Move between splits, vim-style
+keybind = ctrl+shift+h=goto_split:left
+keybind = ctrl+shift+j=goto_split:down
+keybind = ctrl+shift+k=goto_split:up
+keybind = ctrl+shift+l=goto_split:right
+# Grow/shrink the focused split
+keybind = ctrl+shift+alt+h=resize_split:left,40
+keybind = ctrl+shift+alt+l=resize_split:right,40
+keybind = ctrl+shift+alt+k=resize_split:up,40
+keybind = ctrl+shift+alt+j=resize_split:down,40
+# Close focused split / tab / window
+keybind = ctrl+shift+w=close_surface
+# Tabs
+keybind = ctrl+shift+t=new_tab
+keybind = ctrl+shift+bracket_left=previous_tab
+keybind = ctrl+shift+bracket_right=next_tab
+# Clipboard + reload
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+keybind = ctrl+shift+r=reload_config

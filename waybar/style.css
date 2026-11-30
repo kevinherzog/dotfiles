@@ -1,0 +1,127 @@
+/* ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+   ┃  Waybar style — Everforest (dark medium), HyDE islands  ┃
+   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ */
+
+@define-color bg_dim  #232a2e;
+@define-color bg0     #2d353b;
+@define-color bg1     #343f44;
+@define-color bg2     #3d484d;
+@define-color bg3     #475258;
+@define-color fg      #d3c6aa;
+@define-color grey    #859289;
+@define-color red     #e67e80;
+@define-color orange  #e69875;
+@define-color yellow  #dbbc7f;
+@define-color green   #a7c080;
+@define-color aqua    #83c092;
+@define-color blue    #7fbbb3;
+@define-color purple  #d699b6;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "FantasqueSansM Nerd Font", monospace;
+  font-size: 13px;
+  font-weight: bold;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: @fg;
+}
+
+/* ── Islands (grouped modules) ── */
+#left,
+#center,
+#right {
+  background-color: @bg0;
+  border: 1px solid @bg2;
+  border-radius: 16px;
+  padding: 2px 6px;
+  margin: 0 4px;
+}
+
+/* generic module spacing inside islands */
+#cpu, #memory, #disk, #network, #custom-server, #pulseaudio, #clock,
+#idle_inhibitor, #tray, #custom-power, #custom-launcher, #window {
+  padding: 0 9px;
+  margin: 2px 2px;
+}
+
+/* ── Launcher ── */
+#custom-launcher {
+  color: @green;
+  font-size: 17px;
+  padding: 0 12px 0 10px;
+  margin: 2px 2px 2px 0;
+}
+#custom-launcher:hover { color: @aqua; }
+
+/* ── Workspaces ── */
+#workspaces { padding: 0 2px; }
+#workspaces button {
+  color: @grey;
+  padding: 0 8px;
+  margin: 3px 2px;
+  border-radius: 10px;
+  transition: all 0.35s cubic-bezier(.55, -0.68, .48, 1.682);
+}
+#workspaces button.active {
+  color: @bg0;
+  background: @green;
+  padding: 0 16px;
+}
+#workspaces button:hover {
+  color: @fg;
+  background: @bg3;
+  padding: 0 12px;
+}
+#workspaces button.urgent {
+  color: @bg0;
+  background: @red;
+}
+#workspaces button.empty { color: @bg3; }
+
+/* ── Window title ── */
+#window {
+  color: @grey;
+  font-weight: normal;
+  font-style: italic;
+}
+
+/* ── Center clock ── */
+#clock { color: @fg; }
+
+/* ── Right-side accents (colored icon/text on the dark island) ── */
+#idle_inhibitor { color: @purple; }
+#idle_inhibitor.activated { color: @yellow; }
+#cpu       { color: @green; }
+#memory    { color: @blue; }
+#disk      { color: @yellow; }
+#network   { color: @aqua; }
+#network.disconnected { color: @red; }
+#custom-server      { color: @grey; }
+#custom-server.up   { color: @green; }
+#custom-server.warn { color: @yellow; }
+#custom-server.down { color: @red; }
+#pulseaudio { color: @orange; }
+#pulseaudio.muted { color: @grey; }
+#custom-power {
+  color: @red;
+  font-size: 15px;
+  padding: 0 12px;
+}
+#custom-power:hover { color: @fg; background: @red; border-radius: 10px; }
+
+/* ── Tray ── */
+#tray { padding: 0 6px; }
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+tooltip {
+  background: @bg_dim;
+  border: 1px solid @green;
+  border-radius: 10px;
+}
+tooltip label { color: @fg; }

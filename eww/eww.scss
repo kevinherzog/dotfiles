@@ -1,0 +1,146 @@
+// Everforest (medium) — matches your Neovim / tmux theme.
+* {
+	all: unset;
+	font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+}
+
+.panel {
+	background-color: #2d353b;
+	border: 1px solid #4f585e;
+	border-radius: 14px;
+	padding: 14px 16px;
+	margin: 6px;               // keeps the drop-shadow / rounding off the screen edge
+	color: #d3c6aa;
+}
+
+.header {
+	margin-bottom: 10px;
+}
+.title {
+	font-size: 16px;
+	font-weight: bold;
+	color: #a7c080;
+}
+.updated {
+	font-size: 11px;
+	color: #859289;
+}
+
+.row {
+	padding: 9px 0;
+	border-bottom: 1px solid #3d484d;
+}
+.list > box:last-child .row {
+	border-bottom: none;
+}
+
+.brand {
+	font-size: 14px;
+	font-weight: bold;
+	color: #d3c6aa;
+}
+.status {
+	font-size: 10px;
+}
+.status.open   { color: #a7c080; }
+.status.closed { color: #e67e80; }
+
+// E5 over Diesel, stacked on the right of each row
+.prices {
+	min-width: 118px;
+}
+.priceline {
+	padding: 1px 0;
+}
+.fuel {
+	font-size: 10px;
+	color: #859289;
+	margin-right: 10px;
+}
+.value {
+	font-size: 15px;
+	font-weight: bold;
+	color: #dbbc7f;
+}
+// cheapest of that fuel across the shown stations
+.value.best {
+	color: #a7c080;   // Everforest green
+}
+
+.attribution {
+	font-size: 9px;
+	color: #4f585e;
+	margin-top: 10px;
+}
+
+// ── Unraid dashboard ──────────────────────────────────────────────────
+.ustate        { font-size: 12px; }
+.ustate.ok     { color: #a7c080; }
+.ustate.bad    { color: #e67e80; font-weight: bold; }
+.note {
+	font-size: 12px;
+	color: #dbbc7f;
+	margin-top: 6px;
+}
+.body { margin-top: 4px; }
+.lbl  { font-size: 13px; color: #859289; margin-top: 8px; }
+.val  { font-size: 13px; color: #d3c6aa; margin-top: 8px; }
+.sub  { font-size: 11px; color: #859289; margin: 12px 0 4px; }
+
+// progress bars (GTK trough/progress nodes)
+.ubar trough, .pbar trough {
+	min-height: 8px;
+	border-radius: 6px;
+	background-color: #3d484d;
+}
+.ubar progress     { border-radius: 6px; background-color: #a7c080; }
+.ubar.hot progress { background-color: #e69875; }  // nearly full (>= 90%)
+.pbar progress     { border-radius: 6px; background-color: #dbbc7f; }
+
+// disk rows
+.udisk { padding: 3px 0; }
+.dname { font-size: 13px; color: #d3c6aa; }
+.dtemp { font-size: 12px; color: #7fbbb3; margin-right: 12px; }
+.dstat     { font-size: 11px; }
+.dstat.ok  { color: #a7c080; }
+.dstat.bad { color: #e67e80; font-weight: bold; }
+
+// ── To-do panel ──
+.tproj {
+	font-size: 10px;
+	font-weight: bold;
+	color: #7fbbb3;            // Everforest blue for project group headers
+	margin: 9px 0 3px;
+}
+.trow      { padding: 4px 0; }
+.tcheck {
+	font-size: 15px;
+	color: #859289;
+	margin-right: 9px;
+	padding: 0 2px;
+}
+.tcheck.on    { color: #a7c080; }
+.tcheck:hover { color: #a7c080; }
+.ttext        { font-size: 12px; color: #d3c6aa; }
+.ttext.done   { color: #859289; }   // GTK CSS has no strikethrough → dim = done
+
+// ── Unraid power control ──
+.upower { margin-top: 10px; border-top: 1px solid #3d484d; padding-top: 8px; }
+.prow   { min-height: 26px; }
+
+.pbtn {
+	font-size: 11px;
+	color: #d3c6aa;
+	background-color: #3d484d;
+	border-radius: 5px;
+	padding: 3px 9px;
+	margin-left: 6px;
+}
+.pbtn:hover        { background-color: #4f585e; }
+.pbtn.danger       { color: #e67e80; }
+.pbtn.danger:hover { background-color: #e67e80; color: #2d353b; }
+
+// armed state: the confirm row replaces the button row in place
+.prow.armed { background-color: rgba(230, 126, 128, 0.12); border-radius: 5px; padding: 3px 6px; }
+.cq         { font-size: 11px; color: #e67e80; font-weight: bold; }
+.poff { font-size: 11px; color: #859289; }

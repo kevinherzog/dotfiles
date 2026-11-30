@@ -1,4 +1,6 @@
 # ~/.config/starship.toml — clean two-line prompt with Nerd Font icons
+# Imported from your dotfiles; palette swapped Catppuccin Mocha -> Everforest
+# to match Ghostty. To switch back: set `palette = 'catppuccin_mocha'` below.
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = true
@@ -22,7 +24,7 @@ $cmd_duration\
 $line_break\
 $character"""
 
-palette = 'catppuccin_mocha'
+palette = 'everforest'
 
 [os]
 disabled = false
@@ -32,6 +34,7 @@ style = "bg:surface0 fg:text"
 Windows = "󰍲"
 Ubuntu = "󰕈"
 Linux = "󰌽"
+Arch = "󰣇"
 
 [directory]
 style = "bg:surface0 fg:text"
@@ -81,6 +84,26 @@ success_symbol = '[❯](bold green)'
 error_symbol = '[❯](bold red)'
 vimcmd_symbol = '[❮](bold green)'
 
+# ── Everforest (dark, medium) — active ───────────────────────────────
+[palettes.everforest]
+# accents
+red      = "#e67e80"
+orange   = "#e69875"
+yellow   = "#dbbc7f"
+green    = "#a7c080"
+teal     = "#83c092"   # everforest "aqua"
+blue     = "#7fbbb3"
+purple   = "#d699b6"
+# text / greys
+text     = "#d3c6aa"
+subtext1 = "#9da9a0"
+subtext0 = "#859289"
+# backgrounds (dark)
+surface0 = "#343f44"   # bg1 — segment background
+base     = "#2d353b"   # bg0 — terminal background
+crust    = "#232a2e"   # bg_dim — dark text on accents
+
+# ── Catppuccin Mocha — original (set `palette = 'catppuccin_mocha'` to use) ──
 [palettes.catppuccin_mocha]
 rosewater = "#f5e0dc"
 flamingo = "#f2cdcd"

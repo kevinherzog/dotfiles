@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# todo — open the master cross-project TODO (Claude-maintained, on this PC).
+set -uo pipefail
+[ -f "$HOME/.config/dots-private/private.env" ] && . "$HOME/.config/dots-private/private.env"
+FILE="${TODO_FILE:-$HOME/.local/share/todo.md}"
+[[ -f "$FILE" ]] || { echo "TODO not found: $FILE"; read -r -p "enter to close…"; exit 1; }
+if command -v bat >/dev/null; then
+  bat --style=grid,header --language=markdown --paging=always "$FILE"
+else
+  less -R "$FILE"
+fi

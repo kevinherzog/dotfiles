@@ -1,0 +1,159 @@
+;; Fuel-price widget for eww  ·  data: Tankerkönig / MTS-K (CC BY 4.0)
+;; Open with:  eww open fuel   ·   Toggle with:  eww open --toggle fuel
+
+;; Poll the script every 5 minutes (Tankerkönig's minimum interval).
+;; :initial keeps the widget valid before the first poll returns.
+(defpoll fuel :interval "5m" :initial "[]"
+	`~/.config/eww/fuel-prices.sh`)
+
+;; Time of the most recent refresh, for the header.
+(defpoll updated :interval "5m" `date +%H:%M`)
+
+;; One labelled price line (E5 / Diesel). `best` = cheapest of that fuel
+;; across the shown stations → green.
+(defwidget priceline [label value best]
+	(box :class "priceline" :orientation "h" :space-evenly false
+		(label :class "fuel" :text label)
+		(label :class "value ${best ? 'best' : ''}" :hexpand true :halign "end"
+			:text {value != '' ? value : '—'})))
+
+;; One station row: name + status on the left, E5 over Diesel on the right.
+(defwidget station [s]
+	(box :class "row" :orientation "h" :space-evenly false
+		(box :class "meta" :hexpand true :halign "start" :orientation "v" :space-evenly false
+			(label :class "brand" :halign "start" :text {s.name})
+			(label :class "status ${s.status == 'open' ? 'open' : 'closed'}"
+				:halign "start" :text {s.status}))
+		(box :class "prices" :orientation "v" :space-evenly false
+			(priceline :label "E5"     :value {s.e5}     :best {s.e5_best})
+			(priceline :label "Diesel" :value {s.diesel} :best {s.diesel_best}))))
+
+;; The whole panel.
+(defwidget fuelpanel []
+	(box :class "panel" :orientation "v" :space-evenly false
+		(box :class "header" :orientation "h" :space-evenly false
+			(label :class "title" :hexpand true :halign "start" :text "Spritpreise")
+			(label :class "updated" :halign "end" :text "aktualisiert ${updated}"))
+		(box :class "list" :orientation "v" :space-evenly false
+			(for s in fuel
+				(station :s s)))
+		(label :class "attribution" :halign "end" :wrap true
+			:text "Daten: Tankerkönig · MTS-K (CC BY 4.0)")))
+
+;; ── Unraid dashboard ──────────────────────────────────────────────────
+;; Data from ~/.local/bin/unraid.sh (SSH → JSON; ping-fallback skeleton
+;; until an SSH key is set up, so this panel always renders).
+(defpoll unraid :interval "30s"
+	:initial '{"ssh":false,"reachable":false,"array":{"state":"…","protected":false,"disabled":0,"invalid":0,"missing":0},"parity":{"active":false,"action":"","pct":0},"usage":{"pct":"—","pctnum":0,"used":"—","size":"—"},"docker":{"running":0,"total":0},"uptime":"—","disks":[]}'
+	`~/.local/bin/unraid.sh`)
+
+(defwidget udisk [d]
+	(box :class "udisk" :orientation "h" :space-evenly false
+		(label :class "dname" :hexpand true :halign "start" :text {d.name})
+		(label :class "dtemp" :text {d.temp == "*" ? "—" : "${d.temp}°C"})
+		(label :class "dstat ${d.status == "DISK_OK" ? "ok" : "bad"}"
+			:text {d.status == "DISK_OK" ? "OK" : d.status})))
+
+(defwidget unraidpanel []
+	(box :class "panel" :orientation "v" :space-evenly false
+		(box :class "header" :orientation "h" :space-evenly false
+			(label :class "title" :hexpand true :halign "start" :text "󰒋  Unraid")
+			(label :class "ustate ${unraid.array.healthy ? "ok" : "bad"}" :halign "end"
+				:text "${unraid.array.state}${unraid.array.healthy ? "" : " · degraded"}${unraid.array.parityPresent ? "" : " · no parity"}"))
+
+		(label :class "note" :visible {unraid.ssh == false} :wrap true :halign "start"
+			:text {unraid.reachable ? "Online (ping). Add an SSH key to root for full status." : "Server offline / unreachable."})
+
+		(box :class "body" :orientation "v" :space-evenly false :visible {unraid.ssh}
+			(box :orientation "h" :space-evenly false
+				(label :class "lbl" :hexpand true :halign "start" :text "Array usage")
+				(label :class "val" :halign "end" :text "${unraid.usage.pct}   ${unraid.usage.used} / ${unraid.usage.size}"))
+			(progress :class "ubar ${unraid.usage.pctnum >= 90 ? "hot" : ""}" :value {unraid.usage.pctnum})
+
+			(box :orientation "v" :space-evenly false :visible {unraid.parity.active}
+				(box :orientation "h" :space-evenly false
+					(label :class "lbl" :hexpand true :halign "start" :text "Parity ${unraid.parity.action}")
+					(label :class "val" :halign "end" :text "${unraid.parity.pct}%"))
+				(progress :class "pbar" :value {unraid.parity.pct}))
+
+			(box :class "kv" :orientation "h" :space-evenly false
+				(label :class "lbl" :hexpand true :halign "start" :text "Docker")
+				(label :class "val" :halign "end" :text "${unraid.docker.running} / ${unraid.docker.total} running"))
+			(box :class "kv" :orientation "h" :space-evenly false
+				(label :class "lbl" :hexpand true :halign "start" :text "Uptime")
+				(label :class "val" :halign "end" :text {unraid.uptime}))
+
+			(label :class "sub" :halign "start" :text "Disks")
+			(box :orientation "v" :space-evenly false
+				(for d in {unraid.disks}
+					(udisk :d d))))
+
+		(upower)))
+
+;; ── Power control ─────────────────────────────────────────────────────
+;; Two-step by design: the first click only *arms* an action, the second
+;; runs it — a stray click must never power the server down. `uarm` holds
+;; the armed action ("" = idle). The script refuses while parity is busy.
+(defvar uarm "")
+
+(defwidget upower []
+	(box :class "upower" :orientation "v" :space-evenly false
+		(box :class "prow" :orientation "h" :space-evenly false :visible {uarm == ""}
+			(label :class "lbl" :hexpand true :halign "start" :text "Power")
+			;; No wake button: Wake-on-LAN is armed in software (wol g) but the
+			;; board won't act on it until ErP Ready is disabled in the BIOS — and
+			;; there's no screen on the server yet. `unraid-power.sh wake` still
+			;; works from the shell; re-add this button once the BIOS is sorted.
+			(label :class "poff" :visible {unraid.reachable == false}
+				:text "offline · nur am Gerät startbar")
+			(button :class "pbtn" :visible {unraid.reachable}
+				:onclick "${EWW_CMD} update uarm=reboot" "Neustart")
+			(button :class "pbtn danger" :visible {unraid.reachable}
+				:onclick "${EWW_CMD} update uarm=shutdown" "Aus"))
+		(box :class "prow armed" :orientation "h" :space-evenly false :visible {uarm != ""}
+			(label :class "cq" :hexpand true :halign "start"
+				:wrap true
+				:text {uarm == "reboot" ? "Wirklich neu starten?" : "Aus? Nur am Gerät wieder einschaltbar!"})
+			(button :class "pbtn danger"
+				:onclick "~/.local/bin/unraid-power.sh ${uarm} >/dev/null 2>&1 & ${EWW_CMD} update uarm=''" "Ja")
+			(button :class "pbtn"
+				:onclick "${EWW_CMD} update uarm=''" "Abbrechen"))))
+
+;; ── To-do ─────────────────────────────────────────────────────────────
+;; Reads the master TODO.md (memory). Clicking ☐/☑ writes back to the file,
+;; so Claude sees what's done and clears it. Owner tags in the text: 👤 = you.
+(defpoll todos :interval "3s" :initial '{"open":0,"tasks":[]}'
+	`~/.local/bin/todo-json.sh`)
+
+(defwidget todoitem [t]
+	(box :orientation "v" :space-evenly false
+		(label :class "tproj" :visible {t.first} :halign "start" :text {t.project})
+		(box :class "trow" :orientation "h" :space-evenly false
+			(button :class "tcheck ${t.done ? "on" : ""}"
+				:onclick "~/.local/bin/todo-toggle.sh ${t.line}"
+				(label :text {t.done ? "☑" : "☐"}))
+			(label :class "ttext ${t.done ? "done" : ""}" :hexpand true :halign "start"
+				:wrap true :text {t.text}))))
+
+(defwidget todopanel []
+	(box :class "panel" :orientation "v" :space-evenly false
+		(box :class "header" :orientation "h" :space-evenly false
+			(label :class "title" :hexpand true :halign "start" :text "Aufgaben")
+			(label :class "updated" :halign "end" :text "${todos.open} offen"))
+		(scroll :vscroll true :height 300
+			(box :class "tlist" :orientation "v" :space-evenly false
+				(for t in {todos.tasks}
+					(todoitem :t t))))))
+
+;; ── Combined dashboard: ONE window, ONE hotkey, all panels stacked ─────
+;; Top-right under Waybar. Add future widgets by dropping their panel
+;; widget into this box — they'll appear together, no extra keybind.
+(defwindow dashboard
+	:monitor "S22D300"
+	:geometry (geometry :x "16px" :y "46px" :width "340px" :anchor "top right")
+	:stacking "fg"
+	:windowtype "dock"
+	(box :class "dashboard" :orientation "v" :space-evenly false
+		(todopanel)
+		(unraidpanel)
+		(fuelpanel)))

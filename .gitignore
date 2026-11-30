@@ -6,3 +6,9 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# private data
+private.env
+.env
+dots-private*
+history.csv

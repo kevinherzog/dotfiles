@@ -15,7 +15,7 @@ dr_addrs(){
 if [ -f "$STATE" ]; then
   addr="$(cat "$STATE")"
   if dr_addrs | grep -qx "$addr"; then
-    hyprctl dispatch closewindow "address:$addr"
+    hyprctl dispatch "hl.dsp.window.close({ window = 'address:$addr' })"
     rm -f "$STATE"
     exit 0
   fi
@@ -34,9 +34,9 @@ for _ in $(seq 1 80); do
   done
   [ -n "$new" ] || continue
   echo "$new" > "$STATE"
-  hyprctl dispatch setfloating "address:$new"
-  hyprctl dispatch resizewindowpixel "exact 1060 840,address:$new"
-  hyprctl dispatch focuswindow "address:$new"
-  hyprctl dispatch centerwindow
+  hyprctl dispatch "hl.dsp.window.float({ action = 'enable', window = 'address:$new' })"
+  hyprctl dispatch "hl.dsp.window.resize({ x = 1060, y = 840, window = 'address:$new' })"
+  hyprctl dispatch "hl.dsp.focus({ window = 'address:$new' })"
+  hyprctl dispatch "hl.dsp.window.center({ window = 'address:$new' })"
   break
 done

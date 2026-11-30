@@ -1,0 +1,23 @@
+# mako — Everforest (dark medium) notifications
+max-visible=10
+layer=top
+font=Sarasa UI SC 10
+background-color=#232a2eee
+text-color=#d3c6aa
+border-color=#a7c080
+border-size=2
+border-radius=10
+progress-color=over #3d484d
+max-icon-size=48
+default-timeout=8000
+anchor=top-right
+margin=16
+padding=10
+
+[urgency=low]
+border-color=#7a8478
+text-color=#9da9a0
+
+[urgency=critical]
+border-color=#e67e80
+default-timeout=0
