@@ -1,0 +1,4 @@
+# brew bundle --file=mac/Brewfile
+%w[zellij starship neovim fzf bat fd ripgrep lazygit gh eza git-delta btop tmux jq
+   zsh-autosuggestions zsh-syntax-highlighting yazi atuin zoxide jj mise].each { |f| brew f }
+%w[ghostty zed font-jetbrains-mono-nerd-font].each { |c| cask c }

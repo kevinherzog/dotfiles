@@ -55,15 +55,21 @@ git clone https://github.com/kevinherzog/dotfiles ~/Projects/dotfiles && cd ~/Pr
 `./restore.sh --dry-run` shows what it would do. Existing files go to `~/.dotfiles-backup/`. Configs are
 symlinks into this repo, so keep it where it is.
 
-### Windows 11 (GlazeWM + YASB, same colours and keys)
+### macOS (Apple Silicon)
+Install [Homebrew](https://brew.sh), then:
+```bash
+git clone https://github.com/kevinherzog/dotfiles ~/Projects/dotfiles && ~/Projects/dotfiles/mac/restore.sh
+```
+
+### Windows 11 (look and feel, no window manager)
 ```powershell
 winget install -e --id Git.Git      # then open a new PowerShell
 git clone https://github.com/kevinherzog/dotfiles; cd dotfiles
-powershell -ExecutionPolicy Bypass -File .\windows\setup-desktop.ps1      # add -Tft for League/TFT
+powershell -ExecutionPolicy Bypass -File .\windows\setup-desktop.ps1 -Wallpaper C:\path\picture.jpg   # -Tft adds League/TFT
 ```
-Super in Hyprland is Alt on Windows. `windows/installer/make_autounattend.py` regenerates the answer file for a
-debloated install. It has no disk settings (Setup asks where to install) and creates a local admin **without a
-password**, so set one.
+YASB bar, Flow Launcher, FancyZones and Everforest colours. `-Tiling` adds GlazeWM.
+`windows/installer/make_autounattend.py` regenerates the answer file for a debloated install. It has no disk
+settings (Setup asks where to install) and creates a local admin **without a password**, so set one.
 
 ### Not in this repo, on purpose
 API key, station IDs, server MAC and wallpapers. `./private-backup.sh [file]` packs them **unencrypted**; keep the

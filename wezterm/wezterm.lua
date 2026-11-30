@@ -16,7 +16,12 @@ config.font = wezterm.font_with_fallback({
 })
 config.font_size = 11.0
 config.line_height = 1.0
-config.color_scheme = "Catppuccin Mocha"
+config.colors = { -- Everforest Dark (Medium), same as Ghostty
+  background = "#2d353b", foreground = "#d3c6aa", cursor_bg = "#a7c080", cursor_fg = "#2d353b",
+  selection_bg = "#475258", selection_fg = "#d3c6aa",
+  ansi = { "#343f44", "#e67e80", "#a7c080", "#dbbc7f", "#7fbbb3", "#d699b6", "#83c092", "#d3c6aa" },
+  brights = { "#859289", "#e67e80", "#a7c080", "#dbbc7f", "#7fbbb3", "#d699b6", "#83c092", "#d3c6aa" },
+}
 
 -- Background: blurred image drawn INSIDE WezTerm (independent of GPU/desktop
 -- compositing, so it works even though window transparency didn't).
@@ -85,5 +90,11 @@ wezterm.on("gui-startup", function(cmd)
   local _, _, window = wezterm.mux.spawn_window(cmd or {})
   window:gui_window():toggle_fullscreen()
 end)
+
+-- Per-machine overrides from local.lua next to this file, if it exists
+local ok, over = pcall(dofile, wezterm.config_dir .. "/local.lua")
+if ok and type(over) == "table" then
+  for k, v in pairs(over) do config[k] = v end
+end
 
 return config

@@ -2,9 +2,6 @@
 watch_stylesheet: true
 watch_config: true
 debug: false
-glazewm:
-  start_command: "glazewm.exe start"
-  stop_command: "glazewm.exe command wm-exit"
 bars:
   main:
     enabled: true
@@ -19,10 +16,9 @@ bars:
       right: ["cpu", "memory", "volume", "power_menu"]
 widgets:
   workspaces:
-    type: "glazewm.workspaces.GlazewmWorkspacesWidget"
+    type: "yasb.windows_desktops.WorkspaceWidget"
     options:
-      offline_label: "GlazeWM off"
-      monitor_exclusive: true
+      enable_scroll_switching: true
   active_window:
     type: "yasb.active_window.ActiveWindowWidget"
     options:

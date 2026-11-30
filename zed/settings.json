@@ -1,0 +1,8 @@
+{
+  "vim_mode": true,
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 14,
+  "telemetry": { "diagnostics": false, "metrics": false },
+  "auto_install_extensions": { "everforest": true },
+  "theme": { "mode": "dark", "light": "One Light", "dark": "One Dark" }
+}

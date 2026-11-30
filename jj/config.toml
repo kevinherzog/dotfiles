@@ -1,0 +1,6 @@
+[user]
+name = "kevinherzog"
+email = "kevinherzog@users.noreply.github.com"
+[ui]
+default-command = "log"
+editor = "nvim"

@@ -20,6 +20,7 @@ bindkey -e  # emacs-style line editing
 # --- Plugins (Arch paths; falls back to Debian paths if ever on WSL) ---
 for _p in \
   /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh \
+  /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
   /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh; do
   [ -f "$_p" ] && { source "$_p"; break; }
 done
@@ -27,10 +28,14 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
 # syntax-highlighting must be sourced LAST
 for _p in \
   /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+  /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
   /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
   [ -f "$_p" ] && { source "$_p"; break; }
 done
 unset _p
+
+# Homebrew on Apple Silicon
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # --- Environment -------------------------------------------------------
 export EDITOR=nvim
@@ -40,9 +45,8 @@ export PATH="$HOME/.local/bin:$PATH"
 # --- Aliases -----------------------------------------------------------
 alias vi=nvim
 alias vim=nvim
-alias ls='ls --color=auto'
-alias ll='ls -alh --color=auto'
-alias la='ls -A --color=auto'
+if ls --color=auto / >/dev/null 2>&1; then _c=--color=auto; else _c=-G; fi   # GNU vs older macOS ls
+alias ls="ls $_c" ll="ls -alh $_c" la="ls -A $_c"; unset _c
 alias grep='grep --color=auto'
 # fd and bat are native package names on Arch (no fdfind/batcat shim needed).
 
@@ -69,3 +73,5 @@ fi
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+[ -f ~/.config/zsh/tools.zsh ] && source ~/.config/zsh/tools.zsh

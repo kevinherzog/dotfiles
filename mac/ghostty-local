@@ -1,0 +1,4 @@
+# macOS only, loaded after the shared config
+font-size = 13
+macos-option-as-alt = left
+macos-titlebar-style = hidden

@@ -2,12 +2,10 @@
 * { font-family: "JetBrainsMono Nerd Font", "JetBrainsMono NF", "Segoe UI"; font-size: 13px; font-weight: 600; color: #d3c6aa; margin: 0; padding: 0; }
 .yasb-bar { background-color: transparent; }
 .container-left .widget, .container-center .widget, .container-right .widget { background-color: #2d353b; border: 1px solid #3d484d; border-radius: 14px; padding: 0 12px; margin: 0 4px; }
-.glazewm-workspaces .ws-btn { color: #859289; background-color: transparent; border: none; padding: 0 6px; }
-.glazewm-workspaces .ws-btn.populated { color: #d3c6aa; }
-.glazewm-workspaces .ws-btn.active_populated, .glazewm-workspaces .ws-btn.active_empty { color: #a7c080; }
-.glazewm-workspaces .ws-btn.focused_populated, .glazewm-workspaces .ws-btn.focused_empty { color: #2d353b; background-color: #a7c080; border-radius: 9px; }
 .clock-widget .label { color: #a7c080; }
 .cpu-widget .label { color: #83c092; }
 .memory-widget .label { color: #7fbbb3; }
 .volume-widget .label { color: #dbbc7f; }
 .power-menu-widget .label { color: #e67e80; }
+.windows-desktops .ws-btn { color: #859289; background-color: transparent; border: none; padding: 0 6px; }
+.windows-desktops .ws-btn.active { color: #a7c080; }
