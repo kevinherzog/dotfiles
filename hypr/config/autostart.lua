@@ -22,5 +22,8 @@ hl.on("hyprland.start", function()
     -- Lock after 5 min idle and before suspend
     hl.exec_cmd(p.idle)
 
+    -- Code is already waiting on Super+2: Zed reopens the last project there, quietly
+    hl.exec_cmd("zeditor", { workspace = "2 silent" })
+
     -- hl.exec_cmd("fcitx5 -d")  -- disabled: fcitx5 not installed (CJK input). Install fcitx5 + fcitx5-configtool to re-enable.
 end)

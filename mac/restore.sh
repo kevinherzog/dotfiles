@@ -18,7 +18,7 @@ if [ "$PKG" = 1 ]; then
   command -v brew >/dev/null || { echo "Install Homebrew first: https://brew.sh"; exit 1; }
   run brew bundle --file="$D/mac/Brewfile"
 fi
-for c in nvim zellij yazi atuin jj; do link "$c" ".config/$c"; done
+for c in nvim zellij yazi jj; do link "$c" ".config/$c"; done
 link ghostty/config .config/ghostty/config
 link mac/ghostty-local .config/ghostty/local
 link zed/settings.json .config/zed/settings.json

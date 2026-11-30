@@ -118,5 +118,6 @@ bind(M .. " + slash",      dsp.focus({ workspace = "previous" }), "Back to the p
 -- ======= Special workspaces (scratchpads) =======
 bind(M .. " + minus", dsp.window.move({ workspace = "special:special" }), "Move window to the special workspace")
 bind(M .. " + equal", dsp.workspace.toggle_special("special"),           "Toggle the special workspace")
+bind(M .. " + T",     dsp.workspace.toggle_special("term"),              "Drop-down terminal (keeps running when hidden)")
 bind(M .. " + F1",    dsp.workspace.toggle_special("scratchpad"),        "Toggle the scratchpad")
 bind(M .. " + ALT + SHIFT + F1", dsp.window.move({ workspace = "special:scratchpad", follow = false }), "Move window to the scratchpad")

@@ -52,10 +52,11 @@ zen-browser-bin
 zellij
 btop
 yazi
-atuin
 zoxide
 jujutsu
 zed
 mise
-eza
-git-delta
+resvg
+gwenview
+lazydocker
+gdu

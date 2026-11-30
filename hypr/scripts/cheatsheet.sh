@@ -24,6 +24,7 @@ fi
 
 # ---- toggle ON: open a dedicated window, then float + center it ----
 before="$(dr_addrs)"
+ws="$(hyprctl activeworkspace -j | jq -r .id)"
 zen-browser --new-window "$FILE" >/dev/null 2>&1 &
 
 for _ in $(seq 1 80); do
@@ -34,6 +35,7 @@ for _ in $(seq 1 80); do
   done
   [ -n "$new" ] || continue
   echo "$new" > "$STATE"
+  hyprctl dispatch "hl.dsp.window.move({ workspace = $ws, follow = false, window = 'address:$new' })"
   hyprctl dispatch "hl.dsp.window.float({ action = 'enable', window = 'address:$new' })"
   hyprctl dispatch "hl.dsp.window.resize({ x = 1060, y = 840, window = 'address:$new' })"
   hyprctl dispatch "hl.dsp.focus({ window = 'address:$new' })"

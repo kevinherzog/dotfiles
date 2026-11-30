@@ -44,7 +44,7 @@ if [ $PKG = 1 ]; then
   else echo "  paru not found, AUR packages skipped: $(tr '\n' ' ' < "$D/arch/packages-aur.txt")"; fi
 fi
 echo "==> Configs"
-for c in hypr waybar rofi mako ghostty eww nvim zellij yazi atuin jj; do link "$c" ".config/$c"; done
+for c in hypr waybar rofi mako ghostty eww nvim zellij yazi jj; do link "$c" ".config/$c"; done
 link tmux/tmux.conf .config/tmux/tmux.conf
 link btop/btop.conf .config/btop/btop.conf
 link starship/starship.toml .config/starship.toml

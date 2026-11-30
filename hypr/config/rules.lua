@@ -37,6 +37,24 @@ hl.window_rule({
     no_focus = true,
 })
 
+-- ── Rooms: apps open quietly in their own place, games take you there ──
+local function room(ws, class, title) hl.window_rule({ match = { class = class, title = title }, workspace = ws }) end
+room("1",        "^(steam_app_[0-9]+|gamescope)$")
+room("2 silent", "^dev\\.zed\\.Zed$")
+room("6 silent", "^discord$")
+room("7 silent", "^zen$", "negative:^(Picture-in-Picture)$")
+room("8 silent", "^com\\.anthropic\\.Claude$")
+room("9 silent", "^steam$")
+
+-- ── Drop-down terminal (Super+T) ──
+hl.workspace_rule({ workspace = "special:term", on_created_empty = "ghostty --class=drop.term" })
+hl.window_rule({
+    match  = { class = "^drop\\.term$" },
+    float  = true,
+    size   = "monitor_w*0.7 monitor_h*0.6",
+    center = true,
+})
+
 -- ── Layer rules (bars, menus, wallpaper) ──
 hl.layer_rule({ match = { namespace = "logout_dialog" }, animation = "slide top" })
 hl.layer_rule({ match = { namespace = "waybar" },        animation = "slide down" })
