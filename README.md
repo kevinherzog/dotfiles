@@ -13,7 +13,8 @@ dotfiles/
 ├── wezterm/              # wezterm.lua + bg-blurred.png background
 ├── starship/             # starship.toml (shared by zsh + PowerShell)
 ├── zsh/                  # .zshrc (lazy nvm, fast startup)
-└── nvim/                 # full LazyVim config (init.lua, plugins, lazy-lock.json)
+├── nvim/                 # full LazyVim config (init.lua, plugins, lazy-lock.json)
+└── hypr/                 # Hyprland 0.57+ (Lua config) + hyprlock, Linux only
 ```
 
 ## Fresh setup at work
@@ -41,3 +42,9 @@ Windows `%USERPROFILE%\.config`** automatically.
 - WezTerm launches your **default** WSL distro — set it with `wsl --set-default <name>`.
 - `bg-blurred.png` background is from [scottmckendry/Windots](https://github.com/scottmckendry/Windots); swap in your own image of the same name to change it.
 - Tune the background dimness in `wezterm/wezterm.lua` (`hsb.brightness` + veil `opacity`).
+
+## Hyprland
+
+`hypr/` is a Hyprland **0.57+** Lua config (older versions can't read it). It is not linked by
+`link.sh`; copy or symlink it to `~/.config/hypr`. Set your own screens in `hypr/config/monitors.lua`
+and your own wallpaper in `hypr/config/autostart.lua` and `hypr/hyprlock.conf`.
